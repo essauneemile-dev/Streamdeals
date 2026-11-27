@@ -4,38 +4,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STREAMDEALS - Comparateur Streaming</title>
+<title>STREAMDEALS | Comparateur Streaming</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#080d18;color:white}
-header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;background:#101a2d}
-.logo{font-size:27px;font-weight:900;color:#42d6c5}
-.logo span{color:white}
-nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
-.hero{text-align:center;padding:65px 20px;background:linear-gradient(135deg,#102b40,#11152d)}
-.hero h1{font-size:38px;margin-bottom:15px}
-.hero h1 span{color:#42d6c5}
-.hero p{color:#c1cada;line-height:1.6}
-.search{margin:28px auto;max-width:500px;display:flex}
-.search input{flex:1;padding:15px;border:0;border-radius:8px 0 0 8px;outline:none}
-.search button{padding:15px;background:#42d6c5;border:0;border-radius:0 8px 8px 0;font-weight:bold}
-.container{padding:40px 6%}
-.container h2{margin-bottom:10px;font-size:25px}
-.subtitle{color:#9eabc0;margin-bottom:25px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
-.filters button{padding:10px 17px;border-radius:20px;border:1px solid #34445c;background:#142138;color:white;cursor:pointer}
-.filters button.active{background:#42d6c5;color:#07131c}
+body{background:#080710;color:#fff;font-family:Arial,sans-serif}
+header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#100d1b;border-bottom:1px solid #35205a}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px}
+.logo span{color:#a855f7}
+nav a{color:#ddd;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{text-align:center;padding:85px 20px 70px;background:radial-gradient(ellipse at top,#402071 0%,#17102c 45%,#080710 85%)}
+.tag{color:#c084fc;text-transform:uppercase;letter-spacing:3px;font-size:12px;margin-bottom:20px}
+.hero h1{font-size:43px;line-height:1.2;margin-bottom:20px}
+.hero h1 span{color:#b66cff}
+.hero p{color:#c4bfd0;line-height:1.7}
+.search{display:flex;max-width:520px;margin:30px auto 0}
+.search input{flex:1;min-width:0;padding:16px;border:1px solid #67409a;background:#171224;color:white;border-radius:9px 0 0 9px;outline:none}
+.search button{background:#a855f7;border:0;padding:0 22px;color:white;font-weight:bold;border-radius:0 9px 9px 0}
+.container{padding:55px 7%}
+.heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:25px}
+.heading h2{font-size:27px}
+.heading p{color:#a78bc6;font-size:13px;margin-top:8px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{padding:11px 18px;background:#171224;border:1px solid #49316b;border-radius:25px;color:#ddd;cursor:pointer}
+.filters button.active,.filters button:hover{background:#a855f7;color:white;border-color:#a855f7}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#131e32;border:1px solid #263650;border-radius:14px;padding:22px;transition:.2s}
-.card:hover{transform:translateY(-5px);border-color:#42d6c5}
-.brand{font-size:23px;font-weight:bold;margin-bottom:18px}
-.price{font-size:29px;font-weight:bold;color:#42d6c5;margin:15px 0}
-.price small{font-size:13px;color:#aab5c5}
-.card p{color:#aab5c5;font-size:14px;line-height:1.6}
-.card a{display:block;text-align:center;background:#42d6c5;color:#07131c;text-decoration:none;padding:12px;border-radius:7px;margin-top:20px;font-weight:bold}
-.tag{font-size:11px;color:#42d6c5;text-transform:uppercase;letter-spacing:1px}
-footer{text-align:center;padding:30px;color:#8794a9;border-top:1px solid #263650;margin-top:40px}
-@media(max-width:600px){.hero h1{font-size:29px}nav a{margin-left:8px;font-size:12px}.logo{font-size:21px}}
+.card{background:linear-gradient(145deg,#1d172b,#100e19);border:1px solid #38254f;border-radius:16px;padding:23px;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#b66cff;box-shadow:0 10px 35px #8b35d522}
+.tagcard{font-size:11px;color:#c084fc;text-transform:uppercase;letter-spacing:1.5px}
+.brand{font-size:23px;font-weight:bold;margin:20px 0 15px}
+.card p{font-size:14px;color:#aaa1b8;line-height:1.7;min-height:48px}
+.price{font-size:27px;color:#c084fc;font-weight:bold;margin:20px 0}
+.price small{font-size:12px;color:#aaa}
+.card a{display:block;text-align:center;padding:13px;background:linear-gradient(90deg,#8036cf,#b05bfa);color:white;text-decoration:none;border-radius:8px;font-weight:bold;font-size:14px}
+.card a:hover{opacity:.85}
+.info{background:#151020;border:1px solid #392451;border-radius:15px;padding:30px;text-align:center}
+.info h2{margin-bottom:15px}
+.info p{color:#b5a9c5;line-height:1.8}
+footer{text-align:center;padding:35px 20px;border-top:1px solid #30213e;color:#93869f;font-size:13px;line-height:2}
+footer strong{color:#b66cff;font-size:20px}
+@media(max-width:600px){
+.hero h1{font-size:32px}
+header{padding:0 5%}
+nav a{font-size:12px;margin-left:10px}
+.logo{font-size:22px}
+.container{padding:40px 5%}
+}
 </style>
 </head>
 <body>
@@ -45,17 +58,19 @@ footer{text-align:center;padding:30px;color:#8794a9;border-top:1px solid #263650
 </header>
 
 <section class="hero">
-<h1>Trouvez le meilleur <span>streaming</span></h1>
-<p>Comparez les abonnements et choisissez les offres<br>qui correspondent à votre budget.</p>
+<div class="tag">✦ LE COMPARATEUR STREAMING</div>
+<h1>Trouvez votre prochain<br><span>abonnement idéal.</span></h1>
+<p>Comparez les plateformes de streaming.<br>Découvrez les offres et choisissez intelligemment.</p>
 <div class="search">
-<input id="search" type="text" placeholder="Rechercher une plateforme...">
+<input id="search" placeholder="Rechercher Netflix, Disney+...">
 <button onclick="filterCards()">Rechercher</button>
 </div>
 </section>
 
 <section class="container" id="offres">
-<h2>Comparer les abonnements</h2>
-<p class="subtitle">Découvrez les principales plateformes de streaming.</p>
+<div class="heading">
+<div><h2>Explorez les plateformes</h2><p>Vos services de streaming réunis au même endroit.</p></div>
+</div>
 <div class="filters">
 <button class="active" onclick="setFilter('all',this)">Tout</button>
 <button onclick="setFilter('film',this)">Films & Séries</button>
@@ -63,59 +78,61 @@ footer{text-align:center;padding:30px;color:#8794a9;border-top:1px solid #263650
 </div>
 <div class="grid" id="cards">
 <div class="card" data-name="netflix" data-type="film">
-<div class="tag">Films et séries</div><div class="brand">🔴 Netflix</div>
-<p>Films, séries et productions originales.</p>
+<div class="tagcard">Films & Séries</div><div class="brand">🔴 NETFLIX</div>
+<p>Les grandes séries, films et productions originales.</p>
 <div class="price">7,99 € <small>/ mois*</small></div>
-<a href="https://www.netflix.com/fr/" target="_blank">Voir les offres</a>
+<a href="https://www.netflix.com/fr/" target="_blank">Découvrir les offres ↗</a>
 </div>
 <div class="card" data-name="disney" data-type="film">
-<div class="tag">Films et séries</div><div class="brand">🔵 Disney+</div>
+<div class="tagcard">Films & Séries</div><div class="brand">🔵 DISNEY+</div>
 <p>Disney, Marvel, Pixar et Star Wars.</p>
 <div class="price">5,99 € <small>/ mois*</small></div>
-<a href="https://www.disneyplus.com/fr-fr" target="_blank">Voir les offres</a>
+<a href="https://www.disneyplus.com/fr-fr" target="_blank">Découvrir les offres ↗</a>
 </div>
 <div class="card" data-name="prime video" data-type="film">
-<div class="tag">Films et séries</div><div class="brand">🔷 Prime Video</div>
-<p>Films, séries et créations originales.</p>
+<div class="tagcard">Films & Séries</div><div class="brand">🔷 PRIME VIDEO</div>
+<p>Des films, séries et créations originales.</p>
 <div class="price">6,99 € <small>/ mois*</small></div>
-<a href="https://www.primevideo.com/" target="_blank">Voir les offres</a>
+<a href="https://www.primevideo.com/" target="_blank">Découvrir les offres ↗</a>
 </div>
 <div class="card" data-name="canal" data-type="sport">
-<div class="tag">Sport et cinéma</div><div class="brand">⚫ CANAL+</div>
+<div class="tagcard">Sport & Cinéma</div><div class="brand">⚫ CANAL+</div>
 <p>Cinéma, séries et compétitions sportives selon la formule.</p>
-<div class="price">À partir de 19,99 € <small>/ mois*</small></div>
-<a href="https://www.canalplus.com/" target="_blank">Voir les offres</a>
+<div class="price">19,99 € <small>/ mois*</small></div>
+<a href="https://www.canalplus.com/" target="_blank">Découvrir les offres ↗</a>
 </div>
 <div class="card" data-name="bein sports" data-type="sport">
-<div class="tag">Sport</div><div class="brand">🟣 beIN SPORTS</div>
+<div class="tagcard">Sport</div><div class="brand">🟣 beIN SPORTS</div>
 <p>Football et grandes compétitions sportives.</p>
-<div class="price">À partir de 15 € <small>/ mois*</small></div>
-<a href="https://www.beinsports.com/fr-fr" target="_blank">Voir les offres</a>
+<div class="price">15 € <small>/ mois*</small></div>
+<a href="https://www.beinsports.com/fr-fr" target="_blank">Découvrir les offres ↗</a>
 </div>
 <div class="card" data-name="apple tv" data-type="film">
-<div class="tag">Films et séries</div><div class="brand">🍎 Apple TV</div>
-<p>Films et séries originales Apple.</p>
+<div class="tagcard">Films & Séries</div><div class="brand">🍎 APPLE TV</div>
+<p>Des productions originales et des séries exclusives.</p>
 <div class="price">9,99 € <small>/ mois*</small></div>
-<a href="https://tv.apple.com/fr" target="_blank">Voir les offres</a>
+<a href="https://tv.apple.com/fr" target="_blank">Découvrir les offres ↗</a>
 </div>
 </div>
-<p style="color:#8794a9;font-size:12px;margin-top:20px">*Prix indicatifs de démonstration, à vérifier auprès des plateformes. STREAMDEALS n'est pas affilié à ces services.</p>
+<p style="color:#80768e;font-size:11px;margin-top:22px">*Prix indicatifs de démonstration, à vérifier auprès des plateformes. STREAMDEALS n'est pas affilié aux services présentés.</p>
 </section>
 
 <section class="container" id="apropos">
-<h2>Pourquoi choisir STREAMDEALS ?</h2>
-<p class="subtitle">Une seule plateforme pour comparer, économiser et trouver votre prochain abonnement streaming.</p>
+<div class="info">
+<h2>Le streaming, au meilleur choix.</h2>
+<p>STREAMDEALS vous aide à comparer les services de streaming et à découvrir les abonnements adaptés à vos envies et à votre budget.</p>
+</div>
 </section>
 
 <footer>
-<strong>STREAMDEALS</strong><br><br>
-Comparez mieux. Regardez plus.<br><br>
+<strong>STREAMDEALS</strong><br>
+Comparez mieux. Regardez plus.<br>
 © 2026 STREAMDEALS - Tous droits réservés.
 </footer>
 
 <script>
 function filterCards(){
-const q=document.getElementById('search').value.toLowerCase();
+let q=document.getElementById('search').value.toLowerCase();
 document.querySelectorAll('.card').forEach(c=>{
 c.style.display=c.dataset.name.includes(q)?'block':'none';
 });
